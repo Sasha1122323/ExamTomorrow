@@ -10,7 +10,7 @@ public partial class SettingsPanel : Control
         _slider = GetNode<HSlider>("%VolumeSlider");
         _label = GetNode<Label>("%VolumeLabel");
         _slider.ValueChanged += OnChanged;
-        GetNode<Button>("%BackButton").Pressed += () => Hide();
+        GetNode<BaseButton>("%BackButton").Pressed += () => Hide();
         UpdateLabel();
     }
 

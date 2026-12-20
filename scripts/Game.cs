@@ -107,8 +107,8 @@ public partial class Game : Node2D
         // Циферблат рядом с цифровыми часами
         _face = new ClockFace
         {
-            Position = new Vector2(240, 10),
-            Size = new Vector2(110, 110),
+            Position = new Vector2(12, 8),
+            Size = new Vector2(96, 96),
             MouseFilter = Control.MouseFilterEnum.Ignore
         };
         AddHud(_face);

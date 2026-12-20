@@ -11,13 +11,13 @@ public partial class MainMenu : Control
         _confirm = GetNode<Control>("ConfirmPanel");
         _settings = GetNode<SettingsPanel>("%SettingsPanel");
 
-        GetNode<Button>("%StartButton").Pressed += () => GetTree().ChangeSceneToFile("res://scenes/Game.tscn");
-        GetNode<Button>("%SettingsButton").Pressed += () => _settings.Open();
-        GetNode<Button>("%AboutButton").Pressed += () => _about.Show();
-        GetNode<Button>("%ExitButton").Pressed += () => _confirm.Show();
+        GetNode<BaseButton>("%StartButton").Pressed += () => GetTree().ChangeSceneToFile("res://scenes/Game.tscn");
+        GetNode<BaseButton>("%SettingsButton").Pressed += () => _settings.Open();
+        GetNode<BaseButton>("%AboutButton").Pressed += () => _about.Show();
+        GetNode<BaseButton>("%ExitButton").Pressed += () => _confirm.Show();
 
-        GetNode<Button>("%AboutBackButton").Pressed += () => _about.Hide();
-        GetNode<Button>("%ConfirmYesButton").Pressed += () => GetTree().Quit();
-        GetNode<Button>("%ConfirmNoButton").Pressed += () => _confirm.Hide();
+        GetNode<BaseButton>("%AboutBackButton").Pressed += () => _about.Hide();
+        GetNode<BaseButton>("%ConfirmYesButton").Pressed += () => GetTree().Quit();
+        GetNode<BaseButton>("%ConfirmNoButton").Pressed += () => _confirm.Hide();
     }
 }

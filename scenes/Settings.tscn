@@ -1,63 +1,101 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://dme58jq8lofy8"]
 
-[ext_resource type="Script" path="res://scripts/SettingsPanel.cs" id="1"]
+[ext_resource type="Script" uid="uid://cdeuit4pk7oki" path="res://scripts/SettingsPanel.cs" id="2"]
+[ext_resource type="Texture2D" uid="uid://dqay83n6i88a" path="res://assets/ui/panel_settings.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://dqp0ewq6uelj2" path="res://assets/ui/icon_sound.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://dmo82npcm4x3n" path="res://assets/ui/slider_grabber.png" id="5"]
 
-[node name="SettingsPanel" type="Control"]
-visible = false
+[sub_resource type="StyleBoxFlat" id="hover"]
+bg_color = Color(1, 1, 1, 0.18)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="track"]
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.66, 0.58, 0.36, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="fillarea"]
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.29, 0.23, 0.11, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="SettingsPanel" type="Control" unique_id=1809291816]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1")
+script = ExtResource("2")
 
-[node name="Dim" type="ColorRect" parent="."]
+[node name="Dim" type="ColorRect" parent="." unique_id=918464684]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.9)
+color = Color(0, 0, 0, 0.75)
 
-[node name="Center" type="CenterContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Panel" type="TextureRect" parent="." unique_id=1940631927]
+layout_mode = 0
+offset_left = 660.0
+offset_top = 246.0
+offset_right = 1260.0
+offset_bottom = 834.0
+texture = ExtResource("3")
 
-[node name="Box" type="VBoxContainer" parent="Center"]
-layout_mode = 2
-theme_override_constants/separation = 28
-
-[node name="Title" type="Label" parent="Center/Box"]
-layout_mode = 2
-horizontal_alignment = 1
-mouse_filter = 2
-theme_override_font_sizes/font_size = 72
-text = "НАСТРОЙКИ"
-
-[node name="VolumeLabel" type="Label" parent="Center/Box"]
+[node name="BackButton" type="Button" parent="Panel" unique_id=2030579199]
 unique_name_in_owner = true
-layout_mode = 2
-horizontal_alignment = 1
-mouse_filter = 2
-theme_override_font_sizes/font_size = 40
-text = "Громкость: 100%"
+layout_mode = 0
+offset_left = 515.0
+offset_top = 15.0
+offset_right = 585.0
+offset_bottom = 80.0
+theme_override_styles/hover = SubResource("hover")
+flat = true
 
-[node name="VolumeSlider" type="HSlider" parent="Center/Box"]
+[node name="SoundIcon" type="TextureRect" parent="Panel" unique_id=427682793]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 275.0
+offset_right = 77.0
+offset_bottom = 310.0
+mouse_filter = 2
+texture = ExtResource("4")
+
+[node name="VolumeSlider" type="HSlider" parent="Panel" unique_id=323443335]
 unique_name_in_owner = true
-layout_mode = 2
-custom_minimum_size = Vector2(700, 40)
-step = 1.0
+layout_mode = 0
+offset_left = 127.0
+offset_top = 276.0
+offset_right = 460.0
+offset_bottom = 308.0
+theme_override_icons/grabber = ExtResource("5")
+theme_override_icons/grabber_highlight = ExtResource("5")
+theme_override_styles/slider = SubResource("track")
+theme_override_styles/grabber_area = SubResource("fillarea")
+theme_override_styles/grabber_area_highlight = SubResource("fillarea")
 value = 100.0
 
-[node name="BackButton" type="Button" parent="Center/Box"]
+[node name="VolumeLabel" type="Label" parent="Panel" unique_id=571214120]
 unique_name_in_owner = true
-layout_mode = 2
-custom_minimum_size = Vector2(420, 90)
-theme_override_font_sizes/font_size = 40
-text = "Назад"
+layout_mode = 0
+offset_left = 60.0
+offset_top = 350.0
+offset_right = 540.0
+theme_override_colors/font_color = Color(0.29, 0.23, 0.11, 1)
+theme_override_font_sizes/font_size = 36
+text = "Громкость: 100%"
+horizontal_alignment = 1

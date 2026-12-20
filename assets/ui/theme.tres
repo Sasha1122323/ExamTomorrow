@@ -1,0 +1,48 @@
+[gd_resource type="Theme" format=3 uid="uid://d0vdtyiaalsn4"]
+
+[sub_resource type="StyleBoxFlat" id="btn_n"]
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0.89, 0.4, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="btn_h"]
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0.73, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="pnl"]
+content_margin_left = 40.0
+content_margin_top = 30.0
+content_margin_right = 40.0
+content_margin_bottom = 30.0
+bg_color = Color(1, 0.94, 0.73, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[resource]
+default_font_size = 30
+Button/colors/font_color = Color(0.29, 0.23, 0.11, 1)
+Button/colors/font_focus_color = Color(0.29, 0.23, 0.11, 1)
+Button/colors/font_hover_color = Color(0.29, 0.23, 0.11, 1)
+Button/colors/font_pressed_color = Color(0.29, 0.23, 0.11, 1)
+Button/styles/focus = SubResource("btn_n")
+Button/styles/hover = SubResource("btn_h")
+Button/styles/normal = SubResource("btn_n")
+Button/styles/pressed = SubResource("btn_h")
+Label/colors/font_color = Color(0.29, 0.23, 0.11, 1)
+Panel/styles/panel = SubResource("pnl")
+PanelContainer/styles/panel = SubResource("pnl")
